@@ -1,3 +1,5 @@
+from fastapi import Depends, HTTPException, status
+from sqlalchemy.exc import NoResultFound
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
 from app.schemas import JogoRequest, JogoResponse
@@ -6,6 +8,13 @@ from app.models import Jogo, Gameplay
 class JogoService:
     def __init__(self, db: AsyncSession):
         self.db = db
+
+    def cehck_jogo_exists(self, id: int):
+        if self.db.get(Jogo, id) is None:
+            raise HTTPException(
+                status_code= status.HTTP_404_NOT_FOUND,
+                detail= "jogo com id: {id} não encontrado."
+            )
 
     async def check_nota_atualizada(self, id: int):
         jogo: Jogo = await self.db.get(Jogo, id)

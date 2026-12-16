@@ -1,5 +1,6 @@
 import uuid
-from fastapi import Depends
+from fastapi import Depends, HTTPException, status
+from sqlalchemy.exc import NoResultFound
 from app.database import get_db, AsyncSession
 from app.models import User
 from app.schemas import UserRequest, UserResponse
@@ -8,8 +9,13 @@ class UserService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    def check_user_exists(self, user_id: uuid.UUID) -> bool:
-        return self.db.get(User, user_id) is not None
+    def check_user_exists(self, id: uuid.UUID) -> bool:
+         
+         if self.db.get(User, id) is None:
+            raise HTTPException(
+                status_code= status.HTTP_404_NOT_FOUND,
+                detail= "jogador com id: {id} não encontrado."
+            )
 
     # Function to set the total gameplay time of a user based on the game media durations
     def set_user_tempo_de_gameplay(self, user: User) -> User:

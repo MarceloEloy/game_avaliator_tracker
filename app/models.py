@@ -40,11 +40,11 @@ class Jogo(Base):
 class Gameplay(Base):
     __tablename__ = "gameplays"
 
-    id: Mapped[str] = mapped_column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     jogador_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("usuarios.id"))
     jogo_id: Mapped[int] = mapped_column(ForeignKey("jogos.id"))
     nota_jogo: Mapped[int] = mapped_column(Integer)
-    status: Mapped[Status] = mapped_column(
+    status: Mapped[Status | None] = mapped_column(
             SAEnum(Status, name="status"),
             default=Status.EM_ANDAMENTO
         )
