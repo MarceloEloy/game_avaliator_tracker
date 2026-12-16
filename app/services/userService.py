@@ -2,7 +2,7 @@ import uuid
 from fastapi import Depends
 from app.database import get_db, AsyncSession
 from app.models import User
-from app.schemas import UserRequest
+from app.schemas import UserRequest, UserResponse
 
 class UserService:
     def __init__(self, db: AsyncSession):

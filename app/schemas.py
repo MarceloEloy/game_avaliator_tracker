@@ -5,45 +5,46 @@ from app.models import Status
 
 class UserRequest(BaseModel):
     nome: str
-    jogo_favorito: str
-    platinas: int
-    tempo_de_gameplay: float
+    jogo_favorito: str | None = None
+    platinas: int | None = None
+    tempo_de_gameplay: float | None = None
 
 class UserResponse(BaseModel):
     id: uuid.UUID
-    nome: str
-    jogo_favorito: str
-    platinas: int
-    tempo_de_gameplay: float
+    nome: str | None = None
+    jogo_favorito: str | None = None
+    platinas: int | None = None
+    tempo_de_gameplay: float | None = None
 
 class JogoRequest(BaseModel):
     nome: str
-    nota: int
-    status: Status
-    resenha: str
-    desenvolvedor: str
-    duracao: float
+    nota: float | None = None
+    resenha: str | None = None
+    desenvolvedor: str | None = None
+    duracao: int | None = None
 
 class JogoResponse(BaseModel):
     id: int
-    nome: str
-    nota: int
-    status: Status
-    resenha: str
-    desenvolvedor: str
-    duracao: float
+    nome: str | None = None
+    nota: int | None = None
+    status: Status | None = None
+    resenha: str | None = None
+    desenvolvedor: str | None = None
+    duracao: float | None = None
 
 class GameplayRequest(BaseModel):
-    jogador_id: str
-    jogo_id: int
-    data_inicio: str
-    data_zerado: str
-    data_platinado: str
+    jogador_id: str | None = None
+    jogo_id: int | None = None
+    nota_jogo: int | None = None
+    data_inicio: str | None = None
+    data_zerado: str | None = None
+    data_platinado: str | None = None
 
 class GameplayResponse(BaseModel):
     id: str
-    jogador_id: str
-    jogo_id: int
-    data_inicio: str
-    data_zerado: str
-    data_platinado: str
+    jogador_id: str | None = None
+    jogo_id: int | None = None
+    nota_jogo: int | None = None
+    data_inicio: str | None = None
+    data_zerado: str | None = None
+    data_platinado: str | None = None
